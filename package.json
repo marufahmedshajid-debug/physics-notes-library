@@ -1,0 +1,34 @@
+{
+  "name": "physics-notes-library",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Online Physics Notes Library for National University (Bangladesh) students: free public reading, no student accounts, no PDF downloads. Vercel Hobby + Neon PostgreSQL + Tigris. The root package is the API (api/ + server/); the website is the separate project in frontend/.",
+  "scripts": {
+    "install:all": "npm install && npm --prefix frontend install",
+    "typecheck": "tsc -p server/tsconfig.json && npm --prefix frontend run typecheck",
+    "test": "node --import tsx --test --test-concurrency=1 --test-timeout=120000 server/test/*.test.ts",
+    "migrate": "tsx server/scripts/migrate.ts",
+    "admin": "tsx server/scripts/admin.ts",
+    "dev:web": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "vercel-build": "npm --prefix frontend install && npm --prefix frontend run build",
+    "backup:db": "tsx server/scripts/backup.ts db",
+    "backup:files": "tsx server/scripts/backup.ts files",
+    "load-test": "node scripts/load-test.mjs",
+    "backup:metadata": "tsx server/scripts/backup.ts metadata",
+    "restore:files": "tsx server/scripts/backup.ts restore-files"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

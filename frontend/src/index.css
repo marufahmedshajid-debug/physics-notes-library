@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b2a4a;      /* fountain-pen blue-black: text, header */
+  --color-pen: #2547b8;      /* ballpoint blue: actions, links */
+  --color-pen-dark: #1c3a9a;
+  --color-margin: #b8342e;   /* the red margin line of an exercise book */
+  --color-page: #f2f5fa;
+  --color-rule: #dbe3f0;
+  --color-muted: #525d75;
+
+  --font-sans: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, sans-serif;
+  --font-serif: "Noto Serif Bengali", "SolaimanLipi", "Noto Sans Bengali", Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-pen);
+    outline-offset: 2px;
+  }
+}
+
+/* Ruled exercise-book paper with a red margin line. */
+.khata {
+  background-color: #fff;
+  background-image:
+    linear-gradient(to right, transparent 27px, color-mix(in srgb, var(--color-margin) 55%, transparent) 27px 29px, transparent 29px),
+    repeating-linear-gradient(to bottom, transparent 0 35px, var(--color-rule) 35px 36px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Printing a page of the site must not print the notes. */
+@media print {
+  .pdf-viewer > div { display: none !important; }
+}
